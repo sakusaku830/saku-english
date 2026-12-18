@@ -1,80 +1,132 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123c35"><title>SAKU ENGLISH</title><style>*{box-sizing:border-box}body{margin:0;background:#f2f6f3;color:#18372f;font:16px system-ui,sans-serif}main{max-width:680px;margin:auto;padding:20px 16px 100px}header{background:#123c35;color:white;padding:24px;border-radius:24px}h1{font-size:28px;margin:8px 0}h2{font-size:20px}small{color:#658078}header small{color:#b7d9cd}section{background:white;border:1px solid #dce7df;border-radius:18px;padding:18px;margin:16px 0}button,input,textarea,select{font:inherit}button{border:0;border-radius:12px;background:#176b52;color:white;padding:12px 16px;cursor:pointer}button.secondary{background:#e7efe9;color:#18372f}nav{display:flex;position:sticky;top:0;background:#f2f6f3;padding:12px 0;gap:5px;z-index:2}nav button{flex:1;padding:10px 3px;font-size:13px}label.task{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #edf1ed}input[type=checkbox]{width:22px;height:22px;accent-color:#176b52}textarea,input[type=text]{width:100%;border:1px solid #b8cbc0;border-radius:10px;padding:12px;margin:8px 0}progress{width:100%;accent-color:#176b52;height:14px} .muted{color:#658078}.big{font-size:30px;font-weight:700}.word{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #edf1ed}.actions{display:flex;gap:8px;flex-wrap:wrap}.hidden{display:none}p{line-height:1.7} .result{background:#eaf3ed;padding:14px;border-radius:12px;margin:12px 0}</style></head><body><main><header><small>YOUR PERSONAL ENGLISH JOURNEY</small><h1>SAKU ENGLISH</h1><small>Version 1.3.1</small><div id="date"></div></header><nav id="nav"></nav><div id="app"></div></main><script>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123c35"><title>SAKU ENGLISH</title><style>*{box-sizing:border-box}body{margin:0;background:#f2f6f3;color:#18372f;font:16px system-ui,sans-serif}main{max-width:680px;margin:auto;padding:20px 16px 100px}header{background:#123c35;color:white;padding:24px;border-radius:24px}h1{font-size:28px;margin:8px 0}h2{font-size:20px}small{color:#658078}header small{color:#b7d9cd}section{background:white;border:1px solid #dce7df;border-radius:18px;padding:18px;margin:16px 0}button,input,textarea,select{font:inherit}button{border:0;border-radius:12px;background:#176b52;color:white;padding:12px 16px;cursor:pointer}button.secondary{background:#e7efe9;color:#18372f}nav{display:flex;position:sticky;top:0;background:#f2f6f3;padding:12px 0;gap:5px;z-index:2}nav button{flex:1;padding:10px 3px;font-size:13px}label.task{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #edf1ed}input[type=checkbox]{width:22px;height:22px;accent-color:#176b52}textarea,input[type=text]{width:100%;border:1px solid #b8cbc0;border-radius:10px;padding:12px;margin:8px 0}progress{width:100%;accent-color:#176b52;height:14px} .muted{color:#658078}.big{font-size:30px;font-weight:700}.word{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #edf1ed}.actions{display:flex;gap:8px;flex-wrap:wrap}.hidden{display:none}p{line-height:1.7} .result{background:#eaf3ed;padding:14px;border-radius:12px;margin:12px 0}.speech-settings{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.speech-settings label{display:flex;align-items:center;gap:6px;font-size:14px}.speech-settings select{padding:7px;border:1px solid #b8cbc0;border-radius:8px;background:white;color:#18372f}.answer-line{display:flex;align-items:center;gap:10px;border-bottom:1px solid #dce7df;padding:8px 0;margin-bottom:8px}.answer-line p{flex:1;margin:4px 0;overflow-wrap:anywhere}.answer-line button{flex-shrink:0;white-space:nowrap}.routine-row{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:10px;width:100%;margin:8px 0;padding:14px 12px}.routine-row small{display:block;font-size:12px;margin-top:4px;line-height:1.5}.routine-state{white-space:nowrap;font-weight:700;color:#176b52}.routine-label{font-size:14px;color:#176b52;font-weight:700;margin:0 0 8px}</style></head><body><main><header><small>YOUR PERSONAL ENGLISH JOURNEY</small><h1>SAKU ENGLISH</h1><small>Version 1.4</small><div id="date"></div></header><nav id="nav"></nav><div id="app"></div></main><script>
 const base=[['私は朝にコーヒーを飲みません。',"I don't drink coffee in the morning."],['私は夜にお菓子を食べません。',"I don't eat snacks at night."],['私は朝食にパンを食べません。',"I don't eat bread for breakfast."],['私は夕食に肉を食べません。',"I don't eat meat for dinner."],['私は朝、自宅でコーヒーを飲みません。',"I don't drink coffee at home in the morning."],['私は朝食にパンを食べませんが、コーヒーは飲みます。',"I don't eat bread for breakfast, but I drink coffee."],['私は夜にコーヒーを飲みませんが、紅茶は飲みます。',"I don't drink coffee at night, but I drink tea."],['私は普段、朝食にご飯を食べません。',"I don't usually eat rice for breakfast."],['私は普段、夜にお酒を飲みません。',"I don't usually drink at night."],['私は普段、朝食にパンを食べませんが、時々コーヒーを飲みます。',"I don't usually eat bread for breakfast, but I sometimes drink coffee."],['私は普段、自宅で朝食を食べませんが、毎朝コーヒーを飲みます。',"I don't usually eat breakfast at home, but I drink coffee every morning."],['私は普段、自宅で昼食を食べますが、コーヒーは飲みません。',"I usually eat lunch at home, but I don't drink coffee."],['私は毎朝コーヒーを飲みますが、夜は決してコーヒーを飲みません。',"I have coffee every morning, but I never drink coffee at night."],['私は普段、朝食にパンを食べますが、時々ご飯も食べます。夜はコーヒーを飲みません。',"I usually have bread for breakfast, but I sometimes have rice too. I don't drink coffee at night."],['私は普段、自宅で朝食を食べます。毎朝コーヒーを飲みますが、夜は決してコーヒーを飲みません。時々、夕食に魚を食べます。',"I usually have breakfast at home. I have coffee every morning, but I never drink coffee at night. I sometimes have fish for dinner."]];
 const vocab=[['usually','普段は'],['sometimes','時々'],['never','決して〜しない'],['always','いつも'],['often','よく'],['rarely','めったに〜しない'],['at night','夜に'],['in the morning','朝に'],['for breakfast','朝食として'],['at home','自宅で'],['every morning','毎朝'],['have lunch','昼食を食べる'],['also','〜も'],['too','〜も'],['but','しかし'],['eat','食べる'],['drink','飲む']];
-const today=()=>new Date().toLocaleDateString('sv-SE'); const key='sakuEnglishV1';let s;try{s=JSON.parse(localStorage.getItem(key))}catch{};if(!s)s={questions:base,words:vocab,days:{},attempts:[],weak:[5,7,10,13,14],notes:[]};let tab=0,queue=null,pos=0,shown=false;const $=id=>document.getElementById(id);const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{alert('保存できません。バックアップを利用してください。')}}function day(){return s.days[today()]??(s.days[today()]=[false,false,false,false,false])}const tasks=['06:30　前日の復習（10分）','12:30　記憶の再確認（5分）','18:30　Speak（20分）','20:00　英作文・応用（30分）','就寝前　最終復習（5分）'];function go(n){tab=n;render()}
-let voiceSession=null;
-function closeVoice(session,{abort=false,message}={}){
- if(!session||voiceSession!==session)return;
- voiceSession=null;clearTimeout(session.timer);
- const {r,btn,field,status,grade}=session;
- r.onstart=r.onresult=r.onerror=r.onend=r.onnomatch=null;
- if(abort){try{r.abort()}catch{}}
- if($('ans')===field){btn.disabled=field.readOnly;btn.textContent='🎙 英語で回答する';if(grade)grade.disabled=false;if(message)status.textContent=message;}
+const today=()=>new Date().toLocaleDateString('sv-SE'); const key='sakuEnglishV1';let s;try{s=JSON.parse(localStorage.getItem(key))}catch{};if(!s)s={questions:base,words:vocab,days:{},attempts:[],weak:[5,7,10,13,14],notes:[]};let tab=0,queue=null,pos=0,shown=false;const $=id=>document.getElementById(id);const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{alert('保存できません。バックアップを利用してください。')}}function day(){return s.days[today()]??(s.days[today()]=[false,false,false,false,false])}const tasks=['06:30　朝の復習（10分）','12:30　記憶の再確認（5分）','18:30　Speak（20分）','20:00　英作文・応用（30分）','就寝前　復習（5分）'];function go(n){tab=n;render()}
+// Ver.1.3.2: iPhone standard dictation + optional answer playback.
+let speechJob=null;
+let speechRate='0.85',speechLang='en-US';
+function speechStatus(message){const el=$('speechStatus');if(el)el.textContent=message;}
+function stopReading(message=''){
+ const job=speechJob;speechJob=null;
+ if(job){clearTimeout(job.timer);try{window.speechSynthesis.cancel()}catch{}}
+ if(message)speechStatus(message);
 }
-function cancelVoice(){if(voiceSession)closeVoice(voiceSession,{abort:true});}
-function voiceTimeout(session,ms,message){
- clearTimeout(session.timer);
- session.timer=setTimeout(()=>closeVoice(session,{abort:true,message}),ms);
-}
-function startVoice(){
- const field=$('ans'),btn=$('voiceBtn'),status=$('voiceStatus'),grade=$('gradeBtn');
- if(!field||field.readOnly)return;
- if(voiceSession){
-  const session=voiceSession;
-  if(session.phase==='starting'){closeVoice(session,{abort:true,message:'音声入力を中止しました。もう一度お試しください。'});return;}
-  if(session.phase==='stopping')return;
-  session.phase='stopping';btn.disabled=true;status.textContent='認識結果を待っています…';
-  voiceTimeout(session,7000,'認識の終了を確認できませんでした。入力済みの英文を確認するか、もう一度お試しください。');
-  try{session.r.stop()}catch{closeVoice(session,{abort:true,message:'音声入力を終了できませんでした。再試行できます。'});}return;
- }
- const API=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!API){status.textContent='この環境では直接音声入力が使えません。英語キーボードのマイクを使用してください。';field.focus();return;}
- let session;
+function listenAnswer(index){
+ const answers=acceptedAnswers(queue[pos]),sentence=answers[index];
+ if(!sentence||!$('ans')?.readOnly)return;
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){speechStatus('この環境では英文読み上げを利用できません。');return;}
+ stopReading();
  try{
-  const r=new API();r.lang='en-US';r.continuous=false;r.interimResults=true;r.maxAlternatives=1;
-  session={r,field,btn,status,grade,phase:'starting',timer:null,received:false,preview:''};
-  voiceSession=session;
-  const active=()=>voiceSession===session&&$('ans')===field&&!field.readOnly;
-  r.onstart=()=>{if(!active()||session.phase!=='starting')return;session.phase='listening';btn.textContent='■ 聞き取り終了';status.textContent='聞き取り中… 英語で話してください。';voiceTimeout(session,30000,'聞き取り時間が終了しました。英文を確認するか、もう一度お試しください。');};
-  r.onresult=e=>{
-   if(!active())return;
-   let finals=[],interim=[];
-   for(let i=0;i<e.results.length;i++){const item=e.results[i];if(item.isFinal)finals.push(item[0].transcript);else interim.push(item[0].transcript);}
-   if(finals.length){field.value=finals.join(' ').trim();session.received=true;}
-   session.preview=interim.join(' ').trim();
-   if(session.preview)status.textContent='認識中：'+session.preview;
-   else if(session.received)status.textContent='認識しました。英文を確認してください。';
-  };
-  r.onerror=e=>{
-   if(!active())return;
-   const messages={'not-allowed':'マイクまたは音声認識の許可を確認してください。','service-not-allowed':'音声認識サービスを利用できません。','no-speech':'音声を検出できませんでした。','audio-capture':'マイクを利用できません。','network':'通信エラーが発生しました。','aborted':'音声認識が中断されました。','language-not-supported':'英語の音声認識を利用できません。'};
-   closeVoice(session,{abort:true,message:(messages[e.error]||'音声認識エラー ('+e.error+')')+' 再試行するか、英語キーボードのマイクを使用してください。'});
-  };
-  r.onnomatch=()=>{if(active())closeVoice(session,{abort:true,message:'英文を認識できませんでした。もう一度お試しください。'});};
-  r.onend=()=>{
-   if(!active())return;
-   if(!session.received&&session.preview){field.value=session.preview;closeVoice(session,{message:'途中の認識結果です。英文を修正・確認してから採点してください。'});}
-   else closeVoice(session,{message:session.received?'認識しました。英文を確認して採点してください。':'音声を認識できませんでした。もう一度お試しください。'});
-  };
-  btn.textContent='■ 準備を中止';status.textContent='マイクを準備中… 音声が認識サービスに送信される場合があります。';if(grade)grade.disabled=true;
-  voiceTimeout(session,10000,'マイクが応答しませんでした。再試行するか、英語キーボードのマイクを使用してください。');
-  r.start();
- }catch{if(session)closeVoice(session,{abort:true,message:'音声入力を開始できませんでした。再試行できます。'});else status.textContent='音声入力を開始できませんでした。英語キーボードのマイクを使用してください。';}
+  const synth=window.speechSynthesis,u=new window.SpeechSynthesisUtterance(sentence);
+  u.lang=speechLang;u.rate=Number(speechRate);
+  const voices=synth.getVoices();const voice=voices.find(v=>v.lang.replace('_','-').toLowerCase()===speechLang.toLowerCase()&&v.localService)||voices.find(v=>v.lang.replace('_','-').toLowerCase()===speechLang.toLowerCase());
+  if(voice)u.voice=voice;
+  const job={u,timer:null};speechJob=job;
+  u.onstart=()=>{if(speechJob===job)speechStatus('読み上げ中…');};
+  u.onend=()=>{if(speechJob===job){clearTimeout(job.timer);speechJob=null;speechStatus('再生終了。もう一度聞くこともできます。');}};
+  u.onerror=()=>{if(speechJob===job){clearTimeout(job.timer);speechJob=null;speechStatus('読み上げできませんでした。音量や端末の設定を確認して再試行してください。');}};
+  job.timer=setTimeout(()=>{if(speechJob===job)stopReading('読み上げを終了しました。再試行できます。');},60000);
+  speechStatus('再生準備中…');synth.speak(u);
+ }catch{stopReading('読み上げを開始できませんでした。再試行してください。');}
 }
-function keyboardAnswer(){cancelVoice();const field=$('ans');if(field&&!field.readOnly){$('voiceStatus').textContent='英語キーボードのマイクで音声入力、または直接入力できます。';field.focus();}}
+function keyboardAnswer(){const field=$('ans');if(field&&!field.readOnly)field.focus();}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopReading();});
+window.addEventListener('pagehide',()=>stopReading());
 
-function render(){ cancelVoice(); initReview(); $('date').textContent=today();$('nav').innerHTML=['ホーム','問題','単語帳','記録','設定'].map((x,i)=>`<button class="${tab===i?'':'secondary'}" onclick="go(${i})">${x}</button>`).join('');let h='';if(tab===0){let n=day().filter(Boolean).length;h=`<section><small>今日の進捗</small><div class="big">${n} / 5</div><progress value="${n}" max="5"></progress>${tasks.map((t,i)=>`<label class="task"><input type="checkbox" ${day()[i]?'checked':''} onchange="day()[${i}]=this.checked;save();render()">${t}</label>`).join('')}</section><section><h2>今日の復習</h2><p>期限到来：${due().length}問</p><button onclick="startDue()">復習を始める</button></section><section><h2>今日のレッスン</h2><p>否定文・前置詞・頻度副詞</p><div class="actions"><button onclick="start(false)">全問題を練習</button><button class="secondary" onclick="start(true)">苦手問題 ${s.weak.length}問</button></div></section>`}if(tab===1){if(!queue||pos>=queue.length){h='<section><h2>英作文練習</h2><p>日本語を英語にして、自動採点で確認しよう。</p><button onclick="start(false)">全問題</button> <button class="secondary" onclick="start(true)">苦手問題</button></section>'}else{let q=s.questions[queue[pos]];h=`<section><small>問題 ${pos+1} / ${queue.length}</small><progress value="${pos}" max="${queue.length}"></progress><h2>${esc(q[0])}</h2><textarea id="ans" lang="en-US" oninput="cancelVoice()" rows="4" placeholder="Type or speak your answer..."></textarea><div class="actions"><button id="voiceBtn" class="secondary" onclick="startVoice()">🎙 英語で回答する</button><button class="secondary" onclick="keyboardAnswer()">⌨ キーボード入力</button></div><p id="voiceStatus" role="status" aria-live="polite"><small>音声入力が使えない場合は英語キーボードのマイクを使用してください。</small></p><button id="gradeBtn" onclick="reveal()">自動採点する</button><div id="feedback"></div></section>`}}if(tab===2){h=`<section><h2>単語帳</h2><p class="muted">単語をタップして意味を表示</p>${s.words.map((w,i)=>`<div class="word"><b>${esc(w[0])}</b><button class="secondary" onclick="this.textContent=this.textContent==='意味を見る'?'${''}': '意味を見る'; if(!this.textContent)this.textContent=s.words[${i}][1]">意味を見る</button></div>`).join('')}</section><section><h2>単語を追加</h2><input id="en" type="text" placeholder="英語"><input id="ja" type="text" placeholder="意味"><button onclick="addWord()">追加</button></section>`}if(tab===3){let n=s.attempts.length,c=s.attempts.filter(a=>a.ok).length;h=`<section><h2>取り込んだ学習</h2>${s.sessions.map(x=>`<p>${esc(x.date)}　${esc(x.theme)}：${x.correct}/${x.total}問</p>`).join('')||'未登録'}</section><section><h2>学習記録</h2><div class="big">${n} 問</div><p>採点の正解率：${n?Math.round(c/n*100)+'%':'未採点'}</p><p>苦手問題：${s.weak.length}問</p><small>初期復習対象は12月17日に間違えた5問。アプリ内の成績は新規集計。</small></section><section><h2>最近の回答</h2>${s.attempts.slice(-20).reverse().map(a=>`<p>${esc(a.date)}　${a.ok?'○':'要復習'}<br>${esc(s.questions[a.i]?.[0]||'')}<br><small>${esc(a.answer)}</small></p>`).join('')||'まだ記録がありません。'}</section>`}if(tab===4){h=`<section><h2>ChatGPT 学習データ取り込み</h2><p>学習結果JSONを追加します。既存の記録は置換しません。</p><input type="file" accept=".json,application/json" onchange="importLesson(this)"></section><section><h2>新しい問題を追加</h2><input id="jp" type="text" placeholder="日本語の問題"><textarea id="eng" placeholder="英語の正解例"></textarea><textarea id="alternatives" placeholder="別の正解例（任意・1行につき1文）"></textarea><button onclick="addQ()">追加</button></section><section><h2>Speak 学習メモ</h2><textarea id="note" placeholder="今日習ったこと"></textarea><button onclick="addNote()">保存</button>${s.notes.slice().reverse().map(n=>`<p><small>${esc(n.date)}</small><br>${esc(n.text)}</p>`).join('')}</section><section><h2>バックアップ</h2><p>端末内に保存されます。定期的にバックアップしてください。</p><button onclick="backup()">JSONを書き出す</button><p>バックアップを復元（現在のデータを置換）</p><input type="file" accept=".json,application/json" onchange="restore(this)"></section>`}$('app').innerHTML=h}function start(weak){queue=weak?[...s.weak]:s.questions.map((_,i)=>i);if(!queue.length){alert('苦手問題はありません');return}pos=0;go(1)}function normalizeAnswer(value){return value.normalize('NFC').toLowerCase().replace(/[‘’]/g,"'").replace(/\b(don't|doesn't|didn't|isn't|aren't|wasn't|weren't|haven't|hasn't|hadn't|can't|couldn't|won't|wouldn't|shouldn't|mustn't)\b/g,m=>({"don't":"do not","doesn't":"does not","didn't":"did not","isn't":"is not","aren't":"are not","wasn't":"was not","weren't":"were not","haven't":"have not","hasn't":"has not","hadn't":"had not","can't":"cannot","couldn't":"could not","won't":"will not","wouldn't":"would not","shouldn't":"should not","mustn't":"must not"}[m])).replace(/\b(i'm|you're|we're|they're|i've|you've|we've|they've|i'll|you'll|he'll|she'll|we'll|they'll)\b/g,m=>m.replace("'m"," am").replace("'re"," are").replace("'ve"," have").replace("'ll"," will")).replace(/\s*,\s*/g,' ').replace(/\s*\.\s*$/,'').replace(/\s+/g,' ').trim()}
+// Ver.1.4: time-of-day review, additive metadata only.
+const routineNames={0:'朝の復習',1:'昼の記憶の再確認',4:'就寝前の復習'};
+let activeRoutine=null;
+function initRoutine(){s.routines??={};s.wordAdded??={};s.wordAttempts??=[];}
+function routineRecord(date,slot){return s.routines[date]?.[slot];}
+function uniqueIndices(values,arr){return [...new Set(values)].filter(i=>Number.isInteger(i)&&i>=0&&i<arr.length);}
+function wrongOn(date){return uniqueIndices([
+ ...s.attempts.filter(a=>a.date===date&&a.ok===false).map(a=>a.i),
+ ...s.sessions.filter(x=>x.date===date).flatMap(x=>(x.questionResults||[]).filter(q=>q.ok===false).map(q=>q.i))
+],s.questions);}
+function wordsOn(date){return Object.keys(s.wordAdded).map(Number).filter(i=>s.words[i]&&s.wordAdded[i]===date);}
+function routinePlan(slot,date=today()){
+ const prev=plusDate(date,-1);let qs=[],ws=[],fallback='';
+ if(slot===0){
+  qs=[...wrongOn(prev),...Object.keys(s.review).map(Number).filter(i=>s.questions[i]&&s.review[i].due&&s.review[i].due<=date).sort((a,b)=>s.review[a].due.localeCompare(s.review[b].due))];
+  // Older imports retained only session totals, not per-question results.
+  if(s.sessions.some(x=>x.date===prev&&!Array.isArray(x.questionResults)&&x.correct<x.total)){
+   qs.push(...s.weak);fallback='旧記録の苦手問題も対象に含めます。';
+  }
+ }else if(slot===1){
+  qs=s.attempts.filter(a=>a.date===date&&a.ok===false&&(a.routine===0||(a.routine==null&&typeof a.hour==='number'&&a.hour<12))).map(a=>a.i);
+  ws=[...wordsOn(prev),...wordsOn(date)];
+  if(!ws.length&&s.words.length){
+   const offset=(Math.floor(new Date(date+'T12:00:00Z').getTime()/86400000)*5)%s.words.length;
+   ws=Array.from({length:Math.min(5,s.words.length)},(_,j)=>(offset+j)%s.words.length);fallback='新規単語がないため、単語帳から最大5語を復習します。';
+  }
+ }else if(slot===4){
+  qs=wrongOn(date);ws=wordsOn(date);
+  if(s.sessions.some(x=>x.date===date&&!Array.isArray(x.questionResults)&&x.correct<x.total)){qs.push(...s.weak);fallback="旧記録の苦手問題も対象に含めます。";}
+  // Imported old sessions lack word dates: don't pretend these are new.
+  if(!ws.length&&s.sessions.some(x=>x.date===date&&!Array.isArray(x.questionResults))&&s.words.length){
+   ws=s.words.map((_,i)=>i).filter(i=>!s.wordAdded[i]).slice(0,5);if(ws.length)fallback+=(fallback?' ':'')+'旧記録では新規単語を特定できないため、登録日不明の単語を最大5語復習します。';
+  }
+ }
+ qs=uniqueIndices(qs,s.questions);ws=uniqueIndices(ws,s.words);
+ return {items:[...qs.map(i=>({kind:'q',i})),...ws.map(i=>({kind:'w',i}))],fallback};
+}
+function routineCounts(items){return [items.filter(x=>x.kind==='q').length,items.filter(x=>x.kind==='w').length];}
+function routineRows(){
+ const date=today(),checks=day();
+ return tasks.map((t,i)=>{
+  if(!(i in routineNames))return `<label class="task"><input type="checkbox" ${checks[i]?'checked':''} onchange="day()[${i}]=this.checked;save();render()">${t}</label>`;
+  const rec=routineRecord(date,i),pending=rec&&!rec.done,plan=pending?rec:routinePlan(i,date);
+  const [q,w]=routineCounts(plan.items);const completed=!!checks[i];
+  return `<button class="routine-row secondary" onclick="startRoutine(${i})"><span><b>${t}</b><small>${pending?`途中から再開：${rec.pos}/${rec.items.length} 完了`:completed?'完了済み・もう一度練習できます':q+w?`英作文 ${q}問・単語 ${w}語`:'対象なし'}${plan.fallback?' / '+esc(plan.fallback):''}</small></span><span class="routine-state">${completed&&!pending?'✓':pending?'再開 ›':'開始 ›'}</span></button>`;
+ }).join('');
+}
+function resetRoutine(){activeRoutine=null;}
+function startRoutine(slot){
+ const date=today();initRoutine();s.routines[date]??={};
+ let rec=routineRecord(date,slot);
+ if(!rec||rec.done){const plan=routinePlan(slot,date);rec={...plan,pos:0,correct:0,done:false};s.routines[date][slot]=rec;}
+ activeRoutine={date,slot,rec};queue=rec.items.map(item=>item.kind==='q'?item.i:null);pos=rec.pos;
+ if(!queue.length){tab=1;render();return;}
+ save();go(1);
+}
+function finishRoutine(){
+ const {date,slot,rec}=activeRoutine;
+ rec.done=true;rec.pos=rec.items.length;
+ (s.days[date]??(s.days[date]=[false,false,false,false,false]))[slot]=true;
+}
+function advanceRoutine(ok){
+ const rec=activeRoutine.rec;rec.correct+=(ok?1:0);pos++;rec.pos=pos;
+ if(pos>=rec.items.length)finishRoutine();
+}
+function completeEmptyRoutine(){if(!activeRoutine||activeRoutine.rec.items.length||activeRoutine.rec.done)return;finishRoutine();save();render();}
+function routineHeader(){if(!activeRoutine)return '';return `<p class="routine-label">${routineNames[activeRoutine.slot]} · ${esc(activeRoutine.date)}</p>`;}
+function wordReview(){
+ const item=activeRoutine.rec.items[pos],w=s.words[item.i];
+ return `<section>${routineHeader()}<small>単語 ${pos+1} / ${queue.length}（英作文と合わせた進捗）</small><progress value="${pos}" max="${queue.length}"></progress><h2 lang="en">${esc(w[0])}</h2><p>日本語の意味を思い出してください。</p><button onclick="revealWord()">意味を見る</button><div id="wordFeedback"></div></section>`;
+}
+function revealWord(){const item=activeRoutine?.rec.items[pos];if(item?.kind!=='w')return;
+ $('wordFeedback').innerHTML=`<div class="result"><b>${esc(s.words[item.i][1])}</b><p>意味を思い出せましたか？</p><div class="actions"><button onclick="gradeWord(true)">覚えていた</button><button class="secondary" onclick="gradeWord(false)">要復習</button></div></div>`;
+}
+function gradeWord(ok){const item=activeRoutine?.rec.items[pos];if(item?.kind!=='w')return;
+ s.wordAttempts.push({i:item.i,ok,date:today(),routine:activeRoutine.slot});advanceRoutine(ok);save();render();
+}
+function routineEnd(){const rec=activeRoutine.rec;
+ if(!rec.done)return `<section>${routineHeader()}<h2>今回は対象がありません</h2><p>復習対象がないため、学習を完了として記録できます。</p><button onclick="completeEmptyRoutine()">対象なし・完了</button><button class="secondary" onclick="go(0)">ホームへ</button></section>`;
+ const [q,w]=routineCounts(rec.items);return `<section>${routineHeader()}<h2>復習完了！</h2><p>英作文 ${q}問・単語 ${w}語</p><p>${rec.items.length?`正解・覚えていた：${rec.correct}/${rec.items.length}`:'復習対象なし'}</p><p>今日の進捗に反映しました。</p><button onclick="go(0)">ホームへ戻る</button></section>`;
+}
+
+function render(){ stopReading(); initReview();initRoutine(); $('date').textContent=today();$('nav').innerHTML=['ホーム','問題','単語帳','記録','設定'].map((x,i)=>`<button class="${tab===i?'':'secondary'}" onclick="go(${i})">${x}</button>`).join('');let h='';if(tab===0){let n=day().filter(Boolean).length;h=`<section><small>今日の進捗</small><div class="big">${n} / 5</div><progress value="${n}" max="5"></progress>${routineRows()}<small>時間は目安です。復習は途中でホームに戻っても続きから再開できます。</small></section><section><h2>今日の復習</h2><p>期限到来：${due().length}問</p><button onclick="startDue()">復習を始める</button></section><section><h2>今日のレッスン</h2><p>否定文・前置詞・頻度副詞</p><div class="actions"><button onclick="start(false)">全問題を練習</button><button class="secondary" onclick="start(true)">苦手問題 ${s.weak.length}問</button></div></section>`}if(tab===1){if(activeRoutine&&(!queue||pos>=queue.length)){h=routineEnd()}else if(activeRoutine&&activeRoutine.rec.items[pos]?.kind==='w'){h=wordReview()}else if(!queue||pos>=queue.length){h='<section><h2>英作文練習</h2><p>日本語を英語にして、自動採点で確認しよう。</p><button onclick="start(false)">全問題</button> <button class="secondary" onclick="start(true)">苦手問題</button></section>'}else{let q=s.questions[queue[pos]];h=`<section>${routineHeader()}<small>問題 ${pos+1} / ${queue.length}</small><progress value="${pos}" max="${queue.length}"></progress><h2>${esc(q[0])}</h2><textarea id="ans" lang="en-US" rows="4" aria-label="英語の回答" placeholder="Type or dictate your answer..."></textarea><p class="muted" style="font-size:14px;margin:4px 0 12px">声で回答する場合は、英語キーボード右下のマイクを使用してください。手入力もできます。</p><div class="actions"><button class="secondary" onclick="keyboardAnswer()">⌨ 入力する（音声・文字）</button><button id="gradeBtn" onclick="reveal()">自動採点する</button></div><div id="feedback"></div></section>`}}if(tab===2){h=`<section><h2>単語帳</h2><p class="muted">単語をタップして意味を表示</p>${s.words.map((w,i)=>`<div class="word"><b>${esc(w[0])}</b><button class="secondary" onclick="this.textContent=this.textContent==='意味を見る'?'${''}': '意味を見る'; if(!this.textContent)this.textContent=s.words[${i}][1]">意味を見る</button></div>`).join('')}</section><section><h2>単語を追加</h2><input id="en" type="text" placeholder="英語"><input id="ja" type="text" placeholder="意味"><button onclick="addWord()">追加</button></section>`}if(tab===3){let n=s.attempts.length,c=s.attempts.filter(a=>a.ok).length;h=`<section><h2>取り込んだ学習</h2>${s.sessions.map(x=>`<p>${esc(x.date)}　${esc(x.theme)}：${x.correct}/${x.total}問</p>`).join('')||'未登録'}</section><section><h2>学習記録</h2><div class="big">${n} 問</div><p>採点の正解率：${n?Math.round(c/n*100)+'%':'未採点'}</p><p>苦手問題：${s.weak.length}問</p><small>英作文の成績はアプリ内の回答を集計しています。</small></section><section><h2>最近の回答</h2>${s.attempts.slice(-20).reverse().map(a=>`<p>${esc(a.date)}　${a.ok?'○':'要復習'}<br>${esc(s.questions[a.i]?.[0]||'')}<br><small>${esc(a.answer)}</small></p>`).join('')||'まだ記録がありません。'}</section>`}if(tab===4){h=`<section><h2>ChatGPT 学習データ取り込み</h2><p>学習結果JSONを追加します。既存の記録は置換しません。</p><input type="file" accept=".json,application/json" onchange="importLesson(this)"></section><section><h2>新しい問題を追加</h2><input id="jp" type="text" placeholder="日本語の問題"><textarea id="eng" placeholder="英語の正解例"></textarea><textarea id="alternatives" placeholder="別の正解例（任意・1行につき1文）"></textarea><button onclick="addQ()">追加</button></section><section><h2>Speak 学習メモ</h2><textarea id="note" placeholder="今日習ったこと"></textarea><button onclick="addNote()">保存</button>${s.notes.slice().reverse().map(n=>`<p><small>${esc(n.date)}</small><br>${esc(n.text)}</p>`).join('')}</section><section><h2>バックアップ</h2><p>端末内に保存されます。定期的にバックアップしてください。</p><button onclick="backup()">JSONを書き出す</button><p>バックアップを復元（現在のデータを置換）</p><input type="file" accept=".json,application/json" onchange="restore(this)"></section>`}$('app').innerHTML=h}function start(weak){resetRoutine();queue=weak?[...s.weak]:s.questions.map((_,i)=>i);if(!queue.length){alert('苦手問題はありません');return}pos=0;go(1)}function normalizeAnswer(value){return value.normalize('NFC').toLowerCase().replace(/[‘’]/g,"'").replace(/\b(don't|doesn't|didn't|isn't|aren't|wasn't|weren't|haven't|hasn't|hadn't|can't|couldn't|won't|wouldn't|shouldn't|mustn't)\b/g,m=>({"don't":"do not","doesn't":"does not","didn't":"did not","isn't":"is not","aren't":"are not","wasn't":"was not","weren't":"were not","haven't":"have not","hasn't":"has not","hadn't":"had not","can't":"cannot","couldn't":"could not","won't":"will not","wouldn't":"would not","shouldn't":"should not","mustn't":"must not"}[m])).replace(/\b(i'm|you're|we're|they're|i've|you've|we've|they've|i'll|you'll|he'll|she'll|we'll|they'll)\b/g,m=>m.replace("'m"," am").replace("'re"," are").replace("'ve"," have").replace("'ll"," will")).replace(/\s*,\s*/g,' ').replace(/\s*\.\s*$/,'').replace(/\s+/g,' ').trim()}
 const builtinAlternatives={2:["I don't have bread for breakfast."],3:["I don't have meat for dinner."],10:["I don't usually have breakfast at home, but I drink coffee every morning."],11:["I usually have lunch at home, but I don't drink coffee."],12:["I drink coffee every morning, but I never drink coffee at night."]};
 function acceptedAnswers(i){let q=s.questions[i];return [...new Set([q[1],...(base[i]&&q[0]===base[i][0]&&q[1]===base[i][1]?builtinAlternatives[i]||[]:[]),...(Array.isArray(s.alternatives?.[i])?s.alternatives[i].filter(v=>typeof v==='string'):[])])]}
 let gradeMethod='self';
-function reveal(){if(voiceSession)return;let a=$('ans').value.trim();if(!a){alert('まず回答を入力してください');return}let i=queue[pos],answers=acceptedAnswers(i),match=answers.some(x=>normalizeAnswer(x)===normalizeAnswer(a));gradeMethod=match?'auto':'self';$('ans').readOnly=true;if($('voiceBtn'))$('voiceBtn').disabled=true;$('feedback').innerHTML=`<div class="result"><b>${match?'○ 自動判定：正解':'△ 判定保留（不正解とは限りません）'}</b><p>${match?'正解例と一致しました。':'別の自然な表現も正解になる場合があります。自分で比較してください。'}</p><small>正解例</small>${answers.map(x=>`<p>${esc(x)}</p>`).join('')}<div class="actions"><button onclick="grade(true)">${match?'正解として次へ':'正解'}</button><button class="secondary" onclick="gradeMethod='self';grade(false)">要復習</button>${match?'':'<button class="secondary" onclick="registerAlternative()">この回答を別の正解例として登録</button>'}</div></div>`}
+function reveal(){stopReading();let a=$('ans').value.trim();if(!a){alert('まず回答を入力してください');return}let i=queue[pos],answers=acceptedAnswers(i),match=answers.some(x=>normalizeAnswer(x)===normalizeAnswer(a));gradeMethod=match?'auto':'self';$('ans').readOnly=true;$('feedback').innerHTML=`<div class="result"><b>${match?'○ 自動判定：正解':'△ 判定保留（不正解とは限りません）'}</b><p>${match?'正解例と一致しました。':'別の自然な表現も正解になる場合があります。自分で比較してください。'}</p><small>正解例</small><div class="speech-settings"><label>速度 <select id="speechRate" onchange="speechRate=this.value"><option value="0.70" ${speechRate==='0.70'?'selected':''}>ゆっくり</option><option value="0.85" ${speechRate==='0.85'?'selected':''}>ややゆっくり</option><option value="1" ${speechRate==='1'?'selected':''}>標準</option></select></label><label>英語 <select id="speechLang" onchange="speechLang=this.value"><option value="en-US" ${speechLang==='en-US'?'selected':''}>米国</option><option value="en-GB" ${speechLang==='en-GB'?'selected':''}>英国</option></select></label></div>${answers.map((x,j)=>`<div class="answer-line"><p lang="en">${esc(x)}</p><button class="secondary" onclick="listenAnswer(${j})" aria-label="正解例 ${j+1} を読み上げ">🔊 聞く</button></div>`).join('')}<button class="secondary" onclick="stopReading('再生を停止しました。')">■ 停止</button><p id="speechStatus" role="status" aria-live="polite" class="muted" style="font-size:14px">読み上げは「聞く」を押したときだけ再生します。</p><div class="actions"><button onclick="grade(true)">${match?'正解として次へ':'正解'}</button><button class="secondary" onclick="gradeMethod='self';grade(false)">要復習</button>${match?'':'<button class="secondary" onclick="registerAlternative()">この回答を別の正解例として登録</button>'}</div></div>`}
 function registerAlternative(){if(!confirm('この英文が正しいことを確認しましたか？ 今後は自動で正解になります。'))return;let i=queue[pos];s.alternatives??={};s.alternatives[i]??=[];s.alternatives[i].push($('ans').value.trim());gradeMethod='self';grade(true)}
-function grade(ok){let i=queue[pos];s.attempts.push({i,ok,answer:$('ans').value,date:today(),method:gradeMethod});s.weak=s.weak.filter(x=>x!==i);if(!ok)s.weak.push(i);updateReview(i,ok);save();pos++;render()}function addWord(){let a=$('en').value.trim(),b=$('ja').value.trim();if(a&&b){s.words.push([a,b]);save();render()}}function addQ(){let a=$('jp').value.trim(),b=$('eng').value.trim();if(a&&b){let i=s.questions.length;s.questions.push([a,b]);let extra=$('alternatives').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(extra.length){s.alternatives??={};s.alternatives[i]=extra}save();render()}}function addNote(){let t=$('note').value.trim();if(t){s.notes.push({date:today(),text:t});save();render()}}function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));a.download='saku-english-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}async function restore(el){try{let x=JSON.parse(await el.files[0].text());if(!['questions','words','attempts','weak','notes'].every(k=>Array.isArray(x[k]))||!x.days||!x.questions.every(q=>Array.isArray(q)&&q.length===2&&q.every(v=>typeof v==='string'))||!x.words.every(q=>Array.isArray(q)&&q.length===2&&q.every(v=>typeof v==='string')))throw Error();if(confirm('現在のデータを置き換えますか？')){s=x;queue=null;save();render()}}catch{alert('バックアップを読み込めませんでした')}}
+function grade(ok){let i=queue[pos];s.attempts.push({i,ok,answer:$('ans').value,date:today(),method:gradeMethod,hour:new Date().getHours(),...(activeRoutine?{routine:activeRoutine.slot}:{})});s.weak=s.weak.filter(x=>x!==i);if(!ok)s.weak.push(i);updateReview(i,ok);if(activeRoutine)advanceRoutine(ok);else pos++;save();render()}function addWord(){let a=$('en').value.trim(),b=$('ja').value.trim();if(a&&b){initRoutine();s.wordAdded[s.words.length]=today();s.words.push([a,b]);save();render()}}function addQ(){let a=$('jp').value.trim(),b=$('eng').value.trim();if(a&&b){let i=s.questions.length;s.questions.push([a,b]);let extra=$('alternatives').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(extra.length){s.alternatives??={};s.alternatives[i]=extra}save();render()}}function addNote(){let t=$('note').value.trim();if(t){s.notes.push({date:today(),text:t});save();render()}}function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));a.download='saku-english-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}async function restore(el){try{let x=JSON.parse(await el.files[0].text());if(!['questions','words','attempts','weak','notes'].every(k=>Array.isArray(x[k]))||!x.days||!x.questions.every(q=>Array.isArray(q)&&q.length===2&&q.every(v=>typeof v==='string'))||!x.words.every(q=>Array.isArray(q)&&q.length===2&&q.every(v=>typeof v==='string')))throw Error();if(confirm('現在のデータを置き換えますか？')){s=x;resetRoutine();queue=null;pos=0;save();render()}}catch{alert('バックアップを読み込めませんでした')}}
 const intervals=[1,3,7,14,30];
 function plusDate(d,n){let a=new Date(d+'T12:00:00');a.setDate(a.getDate()+n);return a.toLocaleDateString('sv-SE')}
 function initReview(){s.sessions??=[];s.review??={};for(let i of s.weak)if(!s.review[i])s.review[i]={stage:0,due:today()};}
 function due(){return Object.keys(s.review).map(Number).filter(i=>s.questions[i]&&s.review[i].due&&s.review[i].due<=today())}
-function startDue(){queue=due();if(!queue.length){alert('今日の復習はありません');return}pos=0;go(1)}
+function startDue(){resetRoutine();queue=due();if(!queue.length){alert('今日の復習はありません');return}pos=0;go(1)}
 function updateReview(i,ok){let r=s.review[i];if(!ok){s.review[i]={stage:0,due:plusDate(today(),1)};return}if(!r){s.review[i]={stage:0,due:plusDate(today(),1)};return}if(r.due>today()||!r.due)return;let stage=r.stage+1;s.review[i]={stage,due:stage<intervals.length?plusDate(today(),intervals[stage]-intervals[stage-1]):null}}
-async function importLesson(el){try{let x=JSON.parse(await el.files[0].text());let pair=q=>Array.isArray(q)&&q.length===2&&q.every(v=>typeof v==='string'&&v.trim());if(x.format!=='saku-lesson-v1'||typeof x.id!=='string'||typeof x.theme!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x.date)||!Array.isArray(x.questions)||!x.questions.length||!x.questions.every(q=>q&&pair([q.jp,q.en])&&typeof q.ok==='boolean')||!Array.isArray(x.words)||!x.words.every(pair))throw Error();if(s.sessions.some(a=>a.id===x.id)){alert('この学習は登録済みです');return}if(!confirm(x.date+' の学習 '+x.questions.length+'問を追加しますか？'))return;for(let q of x.questions){let i=s.questions.findIndex(a=>a[0]===q.jp&&a[1]===q.en);if(i<0){i=s.questions.length;s.questions.push([q.jp,q.en])}if(!q.ok&&!s.weak.includes(i))s.weak.push(i);if(!s.review[i])s.review[i]={stage:0,due:plusDate(x.date,1)};}for(let w of x.words)if(!s.words.some(a=>a[0]===w[0]&&a[1]===w[1]))s.words.push(w);s.sessions.push({id:x.id,date:x.date,theme:x.theme,total:x.questions.length,correct:x.questions.filter(q=>q.ok).length});save();render();alert('学習データを追加しました')}catch{alert('学習データの形式を確認してください')}}
+async function importLesson(el){try{let x=JSON.parse(await el.files[0].text());let pair=q=>Array.isArray(q)&&q.length===2&&q.every(v=>typeof v==='string'&&v.trim());if(x.format!=='saku-lesson-v1'||typeof x.id!=='string'||typeof x.theme!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x.date)||!Array.isArray(x.questions)||!x.questions.length||!x.questions.every(q=>q&&pair([q.jp,q.en])&&typeof q.ok==='boolean')||!Array.isArray(x.words)||!x.words.every(pair))throw Error();if(s.sessions.some(a=>a.id===x.id)){alert('この学習は登録済みです');return}if(!confirm(x.date+' の学習 '+x.questions.length+'問を追加しますか？'))return;initRoutine();const questionResults=[];for(let q of x.questions){let i=s.questions.findIndex(a=>a[0]===q.jp&&a[1]===q.en);if(i<0){i=s.questions.length;s.questions.push([q.jp,q.en])}questionResults.push({i,ok:q.ok});if(!q.ok&&!s.weak.includes(i))s.weak.push(i);if(!s.review[i])s.review[i]={stage:0,due:plusDate(x.date,1)};}for(let w of x.words)if(!s.words.some(a=>a[0]===w[0]&&a[1]===w[1])){s.wordAdded[s.words.length]=x.date;s.words.push(w);}s.sessions.push({id:x.id,date:x.date,theme:x.theme,total:x.questions.length,correct:x.questions.filter(q=>q.ok).length,questionResults});save();render();alert('学習データを追加しました')}catch{alert('学習データの形式を確認してください')}}
 render();</script></body></html>
